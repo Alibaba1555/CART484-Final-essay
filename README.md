@@ -10,11 +10,6 @@ Team: Tianshun Wu (website, server, forecasting) · Jimmy Le (hardware) · Sherw
   Montréal airport data, for comparison with the AI model. Run it with the repository's `observations.csv`:
   `python3 formula_backtest.py observations.csv`
 
-## Deploy on GitHub Pages
-1. Push this folder to a GitHub repository (with `index.html` at the top level).
-2. On GitHub, go to **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
-3. The site appears at `https://<username>.github.io/<repository>/` after a minute or two.
-
 Related code:
 [website and server (Sensor branch)](https://github.com/Alibaba1555/CART-484-weather-info-interface-prototype/tree/Sensor) ·
 [AI forecast model](https://github.com/Alibaba1555/CART-484-weather-AI-Model) ·
