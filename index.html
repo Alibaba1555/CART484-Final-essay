@@ -20,7 +20,7 @@ p+p{margin-top:14px}a{color:var(--accent)}:focus-visible{outline:4px solid var(-
 figure{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:12px 16px;font-size:16px;color:var(--muted);line-height:1.4}
 html{scroll-padding-top:20px}@media(min-width:900px){html{scroll-padding-top:84px}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--bg);padding:10px 16px;z-index:9}.skip:focus{left:8px}
-@media print{@page{size:letter;margin:16mm 15mm}:root{color-scheme:light}body{font-size:11pt}nav.toc,.skip,.status{display:none!important}video{display:none!important}.vposter{display:block!important;width:100%;height:auto}section.band{padding:18pt 0}figure,.cols>div,.stats>div,.versions li,.stack tr,.grp,.timeline li,.readings div,.quote{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}details>*{display:block}figure img,.vposter{max-height:3.6in;object-fit:contain;background:#fff}.hero{grid-template-columns:1.2fr 1fr!important}.pics img{max-height:3.4in}.outgrid,.gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}.outgrid img{max-height:3.4in}.split{grid-template-columns:1.4fr 1fr!important}.cols{grid-template-columns:repeat(3,minmax(0,1fr))!important}.versions{grid-template-columns:repeat(4,minmax(0,1fr))!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}#outcome figure[style*="margin-top"] img{max-height:4.2in;object-fit:cover;object-position:top}.flow{max-width:6.5in}}
+@media print{@page{size:letter;margin:16mm 15mm}:root{color-scheme:light}body{font-size:11pt}nav.toc,.skip,.status{display:none!important}video{display:none!important}.vposter{display:block!important;width:100%;height:auto}section.band{padding:18pt 0}figure,.cols>div,.stats>div,.versions li,.stack tr,.grp,.timeline li,.readings div,.quote{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}details>*{display:block}figure img,.vposter{max-height:3.6in;object-fit:contain;background:#fff}.hero{grid-template-columns:1.2fr 1fr!important}.pics img{max-height:3.4in}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}.outgrid{columns:3!important}.outgrid img{max-height:3.4in}.split{grid-template-columns:1.4fr 1fr!important}.cols{grid-template-columns:repeat(3,minmax(0,1fr))!important}.versions{grid-template-columns:repeat(4,minmax(0,1fr))!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}#outcome figure[style*="margin-top"] img{max-height:4.2in;object-fit:cover;object-position:top}.flow{max-width:6.5in}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -53,7 +53,7 @@ header{padding:clamp(28px,4vw,56px) 0 clamp(28px,4vw,48px)}
  </div>
  <div class="pics">
   <figure><img src="img/site-phone.jpg" alt="Phone screenshot of the station page in high-contrast black and yellow: battery 84 percent, the heading Faire parler la station with four large buttons (Température, Humidité, Pression, Qualité de l’air), then the temperature 6.1 °C in large yellow numbers." width="641" height="1400"><figcaption>The final phone page (demo mode on a laptop).</figcaption></figure>
-  <figure><img src="img/final-open.jpg" alt="The finished station open on a desk: a grey waterproof box with a clear hinged lid, holding the Raspberry Pi with its blue speaker board, a metal power button, four coloured buttons and two knobs on a circuit board." width="825" height="1100" loading="eager"><figcaption>The finished station, lid open.</figcaption></figure>
+  <figure><img src="img/final-closed.jpg" alt="The finished station on a grey table: a box wrapped in grey tape with its clear lid open, a white 3D-printed panel over the electronics, and the control board with four coloured buttons, a metal power button and two knobs; a USB-C cable trails behind." width="1200" height="900" loading="eager"><figcaption>The finished station, as shown at the final demonstration.</figcaption></figure>
  </div>
 </div>
 </header>
@@ -127,13 +127,19 @@ nav.toc a{display:inline-block;padding:8px 0;font-weight:700;font-size:17px;text
 <figure><img src="img/device-lid.jpg" alt="A 3D render of the box with a hinged lid raised over the buttons." width="1100" height="619" loading="lazy"><figcaption>The protective lid Florian suggested, modelled for 3D printing.</figcaption></figure>
 <figure><video controls preload="none" playsinline poster="img/knob-test-poster.jpg" aria-label="Video, 30 seconds: a hand turns the volume and speed knobs on the speaker board while the speaker plays its sound indicator." style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000"><source src="img/knob-test.mp4" type="video/mp4"></video><img class="vposter" src="img/knob-test-poster.jpg" alt="Still from the knob test video." style="display:none"><figcaption>Video: testing the volume and speed knobs and their sound indicator before assembly.</figcaption></figure>
 </div>
+<h3>Building the control board</h3>
+<div class="gallery">
+<figure><img src="img/build-layout.jpg" alt="Parts laid out on yellow paper: the Raspberry Pi with its speaker board, a green circuit board with four coloured buttons, two knobs, a chip and a sensor connector, and a white textured knob cap beside it." width="1200" height="900" loading="lazy"><figcaption>Planning the layout: Pi and speaker board, buttons and knobs.</figcaption></figure>
+<figure><img src="img/build-soldering.jpg" alt="Two pairs of hands at a lab bench, one holding a soldering iron, with a multimeter, solder spools and wires around them." width="1200" height="900" loading="lazy"><figcaption>Soldering the boards in the lab.</figcaption></figure>
+<figure><img src="img/build-underside.jpg" alt="The underside of the perforated button board, with solder joints and coloured wires, next to a helping-hands stand." width="1200" height="900" loading="lazy"><figcaption>Wiring the underside of the button board.</figcaption></figure>
+</div>
 </div></section>
 
 <section class="band" id="outcome" aria-labelledby="h-outcome"><div class="wrap">
 <style>
-.outgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.outgrid{columns:3;column-gap:12px}.outgrid>figure{break-inside:avoid;margin-bottom:12px}
 .outgrid .tall{grid-row:auto}
-@media(max-width:760px){.outgrid{grid-template-columns:1fr}.outgrid .tall{grid-row:auto}}
+@media(max-width:760px){.outgrid{columns:1}}
 </style>
 <h2 id="h-outcome">The finished station and its phone page</h2>
 <div class="prose" style="margin-bottom:24px"><p>The station is now driven from the phone. Jimmy’s program on the Pi speaks each reading when the phone asks for it. My Flask server records a sensor sample every five minutes, works out forecasts and serves the page. The video below shows the finished station driven from a phone. The page uses the same high-contrast black and yellow as the station’s documentation, large text, and buttons at least 58 pixels tall. Every control has a French name for TalkBack.</p></div>
@@ -142,6 +148,7 @@ nav.toc a{display:inline-block;padding:8px 0;font-weight:700;font-size:17px;text
 <figure><img src="img/final-inside.jpg" alt="Inside the finished station: the Raspberry Pi and blue speaker board at one end, a bundle of coloured wires, and the control board with a metal power button, four coloured buttons and two knobs." width="825" height="1100" loading="lazy"><figcaption>Inside: Raspberry Pi with speaker board, wiring, and the control board.</figcaption></figure>
 <figure class="tall"><img src="img/site-voice.jpg" alt="The Voix de la station section of the phone page: Volume 9 sur 10 with large minus and plus buttons, Vitesse 10 sur 10 with minus and plus, then Tester la voix and Remettre au maximum, and the confirmation Volume : 9 sur 10." width="784" height="1338" loading="lazy"><figcaption>Voice settings on the phone. Each press is confirmed in one short sentence, and the station says the new level aloud.</figcaption></figure>
 <figure><img src="img/final-panel.jpg" alt="The station with a white 3D-printed panel covering the Pi and wiring, held with grey tape; the four coloured buttons, power button and knobs stay exposed below it." width="825" height="1100" loading="lazy"><figcaption>A 3D-printed panel covers the electronics during assembly.</figcaption></figure>
+<figure><img src="img/final-open.jpg" alt="The finished station open on a desk: a grey waterproof box with a clear hinged lid, holding the Raspberry Pi with its blue speaker board, a metal power button, four coloured buttons and two knobs on a circuit board." width="825" height="1100" loading="lazy"><figcaption>Lid open, before the electronics were covered.</figcaption></figure>
 </div>
 <figure style="margin-top:12px"><img src="img/site-desktop.jpg" alt="The station page on a laptop: the air quality panel, the Météo en bref summary, twelve hourly temperature estimates, three daily cards with minimum, maximum and an uncalibrated chance of precipitation, and the voice settings at the bottom." width="1400" height="1468" loading="lazy"><figcaption>The rest of the page in demo mode, replaying Montréal airport readings so that the forecast sections fill in. On the station, the data comes from its own sensor.</figcaption></figure>
 </div></section>
