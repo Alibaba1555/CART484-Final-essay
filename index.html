@@ -21,8 +21,11 @@ figure{background:var(--panel);border:1px solid var(--border);border-radius:8px;
 html{scroll-padding-top:20px}@media(min-width:900px){html{scroll-padding-top:84px}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--bg);padding:10px 16px;z-index:9}.skip:focus{left:8px}
 @media print{@page{size:letter;margin:16mm 15mm}:root{color-scheme:light}body{font-size:11pt}nav.toc,.skip,.status{display:none!important}video{display:none!important}.vposter{display:block!important;width:100%;height:auto}section.band{padding:18pt 0}figure,.cols>div,.stats>div,.versions li,.stack tr,.grp,.timeline li,.readings div,.quote{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}details>*{display:block}figure img,.vposter{max-height:3.6in;object-fit:contain;background:#fff}.hero{grid-template-columns:1.2fr 1fr!important}.pics img{max-height:3.4in}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}.outgrid{columns:3!important}.outgrid img{max-height:3.4in}.split{grid-template-columns:1.4fr 1fr!important}.cols{grid-template-columns:repeat(3,minmax(0,1fr))!important}.versions{grid-template-columns:repeat(4,minmax(0,1fr))!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}#outcome figure[style*="margin-top"] img{max-height:4.2in;object-fit:cover;object-position:top}.flow{max-width:6.5in}}
+jerome-mode{--jm-ink:var(--ink);--jm-bg:var(--panel);--jm-muted:var(--muted);--jm-accent:var(--accent);max-width:760px;margin:18px 0 0}
+@media print{jerome-mode{display:none!important}.jm-intro p::after{content:" (Interactive: open the website version of this essay or the team website to try it.)"}footer li a::after{content:" — " attr(href);font-size:9pt;word-break:break-all}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script type="module" src="js/jerome-mode.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the essay</a>
@@ -171,7 +174,7 @@ nav.toc a{display:inline-block;padding:8px 0;font-weight:700;font-size:17px;text
 .flow{margin:10px 0 26px}
 .flow svg{width:100%;height:auto;display:block}
 .flow .box{fill:var(--panel);stroke:var(--border);stroke-width:2}
-.flow .hot{stroke:var(--accent);stroke-width:3}
+.flow .hot{stroke:light-dark(#e0b000,#ff0);stroke-width:3.5;fill:light-dark(#fff6c4,#0b0b0b)}
 .flow text{fill:var(--ink);font:700 17px Arial,sans-serif}.flow .s{font:400 14px Arial,sans-serif;fill:var(--muted)}
 .flow .ln{stroke:var(--ink);stroke-width:2.5;fill:none;marker-end:url(#ah)}
 table{border-collapse:collapse;width:100%;font-size:17px}
@@ -182,7 +185,7 @@ td:first-child{font-weight:700;width:24%}
 </style>
 <h2 id="h-contrib">My part: everything between the sensor and Jérôme’s phone</h2>
 <div class="prose">
-<p>Sherwin designed the enclosure and Jimmy built the electronics and the button program. I wrote the web side: the Flask server that runs on the Pi, the five-minute data collector and database, the forecast logic, the French phone page, and the link that lets the phone control the station’s voice. I made 16 of the 18 commits on the project’s <a href="https://github.com/Alibaba1555/CART-484-weather-info-interface-prototype/tree/Sensor">Sensor branch</a>, and the forecasting model lives in a separate repository I built (<a href="https://github.com/Alibaba1555/CART-484-weather-AI-Model">CART-484-weather-AI-Model</a>). For the remote control I also wrote the device-side piece and handed it to Jimmy with install and test notes.</p>
+<p>Sherwin designed the enclosure and Jimmy built the electronics and the button program. I wrote the web side: the Flask server that runs on the Pi, the five-minute data collector and database, the forecast logic, the French phone page, and the link that lets the phone control the station’s voice. I made 16 of the 18 commits on the project’s <a href="https://github.com/Alibaba1555/CART-484-weather-info-interface-prototype/tree/Sensor">Sensor branch</a>, and the forecasting model lives in a separate repository I built (<a href="https://github.com/Alibaba1555/CART-484-weather-AI-Model">CART-484-weather-AI-Model</a>). For the remote control I also wrote the device-side piece and handed it to Jimmy with install and test notes. I also built the <a href="https://sherwinduran.github.io/dcart484-weatherStation/software.html">Software page of our team website</a>, which runs the forecast model in the browser.</p>
 </div>
 <figure class="flow" aria-labelledby="flowcap">
 <svg viewBox="0 0 1100 300" role="img" aria-labelledby="flowtitle">
@@ -214,6 +217,12 @@ td:first-child{font-weight:700;width:24%}
 <tr><td>Honest forecasts</td><td>Rain chances from humidity and pressure rules are guesses, not measured probabilities.</td><td>The page labels them “non calibrées” and gives confidence as “très faible”.</td></tr>
 </tbody>
 </table>
+<h3>Try it: this page as Jérôme experiences it</h3>
+<div class="prose jm-intro"><p>Jérôme sees some light and colour but no detail, and listens to TalkBack at about three times normal speed. The first button blurs this page and reads it aloud with a TalkBack-style green focus box. The second plays the station page’s controls before and after our TalkBack changes. The same demo is on the <a href="https://sherwinduran.github.io/dcart484-weatherStation/software.html">team website’s Software page</a>.</p></div>
+<jerome-mode>
+  <p>Our changes for TalkBack: a French spoken name for every button, values linked to the buttons that change them, one-sentence confirmations, units written as words, and the maximum speech speed by default.</p>
+</jerome-mode>
+
 </div></section>
 
 <section class="band" id="ai" aria-labelledby="h-ai"><div class="wrap">
@@ -322,6 +331,7 @@ footer ul{padding-left:20px;margin:8px 0 16px}footer h2{font-size:22px;margin-bo
 <li><a href="https://github.com/Alibaba1555/CART-484-weather-info-interface-prototype/tree/Sensor">Website and server code (Sensor branch)</a></li>
 <li><a href="https://github.com/Alibaba1555/CART-484-weather-AI-Model">Forecast model: data, training, evaluation (versions 2 and 3)</a></li>
 <li><a href="https://github.com/Jimmy-Le/weather-station">Jimmy Le’s device code</a></li>
+<li><a href="https://sherwinduran.github.io/dcart484-weatherStation/software.html">Team website: Software page</a> (phone control, in-browser AI forecast, Jérôme mode)</li>
 <li><a href="https://climate.weather.gc.ca/">Environment and Climate Change Canada historical data</a>, MONTREAL INTL A, station 51157</li>
 </ul>
 <p>Images show the device, prototypes and interface only; no photos of our client are published. Prototype photos and renders come from the team’s presentations (Jimmy Le and Sherwin Kurt Duran); interface screenshots are mine.</p>
