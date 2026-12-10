@@ -10,7 +10,7 @@
    PICTURE: the real phone interface beside the real box; a forecast-error chart in readings style.
    COLOUR and TYPE: black/white with signal yellow (the team site's V5 palette); Arial, as on meteo.local.
    LAYOUT: one readable column with large figures and full-width panels; stacks on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--panel:light-dark(#f4f4f4,#0b0b0b);--ink:light-dark(#000,#fff);--muted:light-dark(#2b2b2b,#e6e6e6);--accent:light-dark(#000,#ff0);--border:light-dark(#333,#aaa);--b1:light-dark(#6b6b6b,#8c8c8c);--b2:light-dark(#1f5fbf,#5b9bff);--b3:light-dark(#000,#ff0)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--panel:light-dark(#f4f4f4,#0b0b0b);--ink:light-dark(#000,#fff);--muted:light-dark(#2b2b2b,#e6e6e6);--accent:light-dark(#000,#ff0);--border:light-dark(#333,#aaa);--b1:light-dark(#6b6b6b,#8c8c8c);--b2:light-dark(#1f5fbf,#5b9bff);--b3:light-dark(#000,#ff0);--b4:light-dark(#6a3fb5,#c9a8ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 Arial,Helvetica,sans-serif;overflow-x:clip}
@@ -20,7 +20,7 @@ p+p{margin-top:14px}a{color:var(--accent)}:focus-visible{outline:4px solid var(-
 figure{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:12px 16px;font-size:16px;color:var(--muted);line-height:1.4}
 html{scroll-padding-top:20px}@media(min-width:900px){html{scroll-padding-top:84px}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--bg);padding:10px 16px;z-index:9}.skip:focus{left:8px}
-@media print{@page{size:letter;margin:16mm 15mm}:root{color-scheme:light}body{font-size:11pt}nav.toc,.skip,.status{display:none!important}video{display:none!important}.vposter{display:block!important;width:100%;height:auto}section.band{padding:18pt 0}figure,.cols>div,.stats>div,.versions li,.stack tr,.grp,.timeline li,.readings div,.quote{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}details>*{display:block}figure img,.vposter{max-height:3.6in;object-fit:contain;background:#fff}.hero{grid-template-columns:1.2fr 1fr!important}.pics img{max-height:3.4in}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}.outgrid{columns:3!important}.outgrid img{max-height:3.4in}.split{grid-template-columns:1.4fr 1fr!important}.cols{grid-template-columns:repeat(3,minmax(0,1fr))!important}.versions{grid-template-columns:repeat(4,minmax(0,1fr))!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}#outcome figure[style*="margin-top"] img{max-height:4.2in;object-fit:cover;object-position:top}.flow{max-width:6.5in}}
+@media print{@page{size:letter;margin:16mm 15mm}:root{color-scheme:light}body{font-size:11pt}nav.toc,.skip,.status{display:none!important}video{display:none!important}.vposter{display:block!important;width:100%;height:auto}section.band{padding:18pt 0}figure,.cols>div,.stats>div,.versions li,.stack tr,.grp,.timeline li,.readings div,.quote{break-inside:avoid}h2,h3{break-after:avoid;break-inside:avoid}#chart details{display:none!important}a{color:inherit}details>*{display:block}figure img,.vposter{max-height:3.6in;object-fit:contain;background:#fff}.hero{grid-template-columns:1.2fr 1fr!important}.pics img{max-height:3.4in}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))!important}.outgrid{columns:3!important}.outgrid img{max-height:3.4in}.split{grid-template-columns:1.4fr 1fr!important}.cols{grid-template-columns:repeat(3,minmax(0,1fr))!important}.versions{grid-template-columns:repeat(5,minmax(0,1fr))!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}#outcome figure[style*="margin-top"] img{max-height:4.2in;object-fit:cover;object-position:top}.flow{max-width:6.5in}}
 jerome-mode{--jm-ink:var(--ink);--jm-bg:var(--panel);--jm-muted:var(--muted);--jm-accent:var(--accent);max-width:760px;margin:18px 0 0}
 @media print{jerome-mode{display:none!important}.jm-intro p::after{content:" (Interactive: open the website version of this essay or the team website to try it.)"}footer li a::after{content:" — " attr(href);font-size:9pt;word-break:break-all}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -214,7 +214,7 @@ td:first-child{font-weight:700;width:24%}
 <tr><td>Two voices, one confusion</td><td>At first the page’s “Écouter” button had the phone’s browser read the page aloud. The sound came from the phone, not the station, so the station speaker and the page were two separate voices. When the station speaker went silent before the demo, it was unclear which part was failing.</td><td>I separated the two: the page did not drive the speaker at all, and the speaker code lived only on the Pi. I gave Jimmy step-by-step tests (the <code>speaker-test</code> and <code>aplay</code> commands) to tell wiring from software. Later I redesigned the page so the phone became the station’s controller: its buttons now make the station itself speak (see the next row).</td></tr>
 <tr><td>Fragile buttons</td><td>Florian’s main concern. Replacing them meant the phone had to send commands to the station, not just read from it. The web server also runs as root and cannot reach the Pi’s audio system directly.</td><td>I made the phone the controller. It sends a request to Flask, which passes it to the button program over a local connection. Volume and speed are saved and survive a reboot; whichever was changed last, knob or phone, wins. The station speaks the new level (“Volume 8”), and several quick presses only announce the last one.</td></tr>
 <tr><td>Screen-reader use</td><td>A “−” button means nothing when read aloud.</td><td>Every button has a spoken name (“Baisser le volume”), is linked to its current value, and each change is announced in one short live-region sentence.</td></tr>
-<tr><td>Honest forecasts</td><td>Rain chances from humidity and pressure rules are guesses, not measured probabilities.</td><td>The page labels them “non calibrées” and gives confidence as “très faible”.</td></tr>
+<tr><td>Honest forecasts</td><td>Rain chances from humidity and pressure rules are guesses, not measured probabilities.</td><td>The page labels them “non calibrées” and gives confidence as “très faible”. Version 4 replaces them with rain chances trained on weather reports and tested on unseen weeks.</td></tr>
 </tbody>
 </table>
 <h3>Try it: this page as Jérôme experiences it</h3>
@@ -239,7 +239,7 @@ td:first-child{font-weight:700;width:24%}
 .bar .f{height:100%;border-radius:0 4px 4px 0}
 .bar .v{position:absolute;top:0;line-height:22px;padding-left:8px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .note{font-size:15px;color:var(--muted);margin-top:10px}
-.versions{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.versions{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .versions li{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.45}
 .versions li strong{display:block;font-size:20px;color:var(--accent);margin-bottom:4px}
 details{margin-top:16px;font-size:16px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
@@ -248,33 +248,34 @@ details{margin-top:16px;font-size:16px}summary{cursor:pointer;font-weight:700;mi
 </style>
 <h2 id="h-ai">Why I added an AI model: three sensors, no budget for more, and a formula that could not learn</h2>
 <div class="stats" role="list">
-<div role="listitem"><b>32%</b><span>less temperature error than my formula, hours 1–12 (2.23 → 1.52 °C)</span></div>
-<div role="listitem"><b>33,795</b><span>hourly Montréal observations used for training (2023–2026)</span></div>
-<div role="listitem"><b>70 KB</b><span>model size; runs offline on the Pi in about 10.5 MiB of memory</span></div>
+<div role="listitem"><b>39%</b><span>less temperature error than my formula, hours 1–12 (2.23 → 1.35 °C)</span></div>
+<div role="listitem"><b>648,000</b><span>hourly Montréal observations used for training (1953–2026)</span></div>
+<div role="listitem"><b>90%</b><span>of rainy or snowy hours flagged by the new rain chance, up from 15% (weeks the model never saw)</span></div>
 </div>
 <div class="prose">
 <p>Real forecasts combine wind, rain, satellites and weather models. We had none of those. A wind or rain sensor was outside our budget, and the station is offline. The BME680 gives three weather variables, so the question became how to get the most out of those three.</p>
 <p><strong>My first answer was a formula.</strong> It fits a straight line to the last three hours of temperature, damps it so it never extends forever, and adds a daily warm-and-cool cycle learned from the station’s last 14 days. It is easy to explain, but every coefficient was a number I chose by hand. It ignores what pressure and humidity changes say about the coming hours. It also needs three full days of the station’s own data before it can predict anything beyond a trend.</p>
-<p><strong>The AI model learns those relationships from history.</strong> Environment and Climate Change Canada publishes hourly records for Montréal’s airport station that contain exactly the three variables the BME680 measures. I downloaded 47 monthly files, removed 45 invalid rows and interpolated nothing. Each forecast uses the readings from now and from 1, 3, 6, 12, 24, 48 and 72 hours ago, plus the time of day and season. It is a ridge regression, not a language model: training happens on my computer, and the Pi only multiplies a small table of saved coefficients using Python’s standard library.</p>
+<p><strong>The AI model learns those relationships from history.</strong> Environment and Climate Change Canada publishes hourly records for Montréal’s airport that contain exactly the three variables the BME680 measures. Versions 1–3 learned from 2023–2026; version 4 learns from every hour since 1953, about 648,000, with nothing interpolated. Each forecast uses the readings from now and from 1, 3, 6, 12, 24, 48 and 72 hours ago, plus the time of day, season and year. It is not a language model: training happens on my computer, and the Pi only applies saved coefficients and decision trees using Python’s standard library.</p>
 </div>
 <ol class="versions" aria-label="Versions of the forecast">
 <li><strong>Formula</strong>3-hour trend plus a learned daily cycle. Hand-chosen coefficients; needs 3 days of station data.</li>
 <li><strong>AI v1</strong>Small ridge model with 14 inputs. Good for the next hours, but about 5.8 °C off by the third day on a short test window.</li>
 <li><strong>AI v2 · Nov 11</strong>51 inputs: readings, their changes, time and season. I compared ridge strengths and an Extra Trees model on September data; ridge won (2.28 vs 2.50 °C).</li>
-<li><strong>AI v3 · Nov 22</strong>Trained on every hour (28,661 starts instead of 4,703), a separate model for hours 1–12, daily lows predicted directly, 32-bit weights at half the size.</li>
+<li><strong>AI v3 · Nov 22</strong>Trained on every hour (28,661 starts instead of 4,703), a separate model for hours 1–12, daily lows predicted directly.</li>
+<li><strong>AI v4 · Dec 10</strong>74 years of data, one model per hour of the day plus boosted decision trees, and rain chances trained on weather reports.</li>
 </ol>
 <h3>Average temperature error on the same 152 forecasts (October 1 – November 7, 2026)</h3>
 <div class="chart" id="chart">
-<div class="legend" aria-hidden="true"><span><i style="background:var(--b1)"></i>Formula</span><span><i style="background:var(--b2)"></i>AI v2</span><span><i style="background:var(--b3)"></i>AI v3 (deployed)</span></div>
+<div class="legend" aria-hidden="true"><span><i style="background:var(--b1)"></i>Formula</span><span><i style="background:var(--b2)"></i>AI v2</span><span><i style="background:var(--b4)"></i>AI v3 (on the Pi)</span><span><i style="background:var(--b3)"></i>AI v4 (new)</span></div>
 <div id="bars"></div>
-<p class="note">Mean absolute error in °C; shorter bars are better. All three use the same airport hours. For the formula, I replayed my estimator on those hours, fitting its trend to hourly instead of five-minute samples. As a check, the same script reproduces the model’s own “no change” baseline exactly (3.14 °C for hours 1–12).</p>
+<p class="note">Mean absolute error in °C; shorter bars are better. All four use the same airport hours; version 4 was retrained here on data before October 1 only, so these forecasts are new to it. For the formula, I replayed my estimator on those hours, fitting its trend to hourly instead of five-minute samples. As a check, the same script reproduces the model’s own “no change” baseline exactly (3.14 °C for hours 1–12).</p>
 <details><summary>Show the numbers as a table</summary>
-<table><thead><tr><th>Forecast range</th><th>Formula</th><th>AI v2</th><th>AI v3</th></tr></thead><tbody id="tbl"></tbody></table>
+<table><thead><tr><th>Forecast range</th><th>Formula</th><th>AI v2</th><th>AI v3</th><th>AI v4</th></tr></thead><tbody id="tbl"></tbody></table>
 </details>
 </div>
 <div class="prose" style="margin-top:26px">
-<p>Version 3 cut the error for the next 12 hours from 2.23 °C with the formula to 1.52 °C, and the two-to-three-day error from about 4.7 to 3.5 °C. It also improved tomorrow’s low from 3.25 to 2.67 °C compared with version 2. It runs offline and fits easily on the Pi; Jimmy installed it there, and it now produces the station’s temperature forecast.</p>
-<p>These numbers come with limits that I state on purpose. The model learned from an airport, not from a box in Jérôme’s yard. The October–November results helped me choose what to deploy, so they are a development benchmark, not an independent test. An average can hide individual misses of more than 6 °C. The model needs 72 hours of station history; until then the page says it is collecting data. Sky descriptions and rain chances still come from simple humidity and pressure rules and are labelled as such.</p>
+<p>Version 3 cut the 12-hour error from 2.23 °C (formula) to 1.52 °C, and Jimmy installed it on the Pi. Version 4 brings it to 1.35 °C. On four weeks after November 11 that neither version had seen, its 12-hour error was 1.27 °C against 1.36 °C, and its rain warning caught 90% of wet hours instead of 15%. It takes the same inputs, so installing it changes one line.</p>
+<p>These numbers come with limits that I state on purpose. The model learned from an airport, not from a box in Jérôme’s yard. For version 3, the October–November results helped me choose what to deploy, so the November–December weeks are the cleaner test. An average can hide individual misses of more than 6 °C, and rain chances two or three days ahead stay close to the monthly average, because three local sensors cannot see that far. The model needs 72 hours of station history; until then the page says it is collecting data.</p>
 </div>
 </div></section>
 
@@ -303,7 +304,7 @@ details{margin-top:16px;font-size:16px}summary{cursor:pointer;font-weight:700;mi
 <li>Test at Jérôme’s home: can he set up, ask for readings and adjust the voice with no help from us?</li>
 <li>Consider sturdy arcade buttons of different shapes, as he suggested, so the station could work again without a phone if he wants it to.</li>
 <li>After a season outdoors, retrain the model on the station’s own readings.</li>
-<li>Check rain chances against Environment Canada records before presenting them as probabilities.</li>
+<li>Install version 4 on the Pi, so the page can give its checked rain chances instead of the labelled rules.</li>
 </ul></div>
 </div>
 </div></section>
@@ -329,21 +330,21 @@ footer ul{padding-left:20px;margin:8px 0 16px}footer h2{font-size:22px;margin-bo
 <h2>Sources and documentation</h2>
 <ul>
 <li><a href="https://github.com/Alibaba1555/CART-484-weather-info-interface-prototype/tree/Sensor">Website and server code (Sensor branch)</a></li>
-<li><a href="https://github.com/Alibaba1555/CART-484-weather-AI-Model">Forecast model: data, training, evaluation (versions 2 and 3)</a></li>
+<li><a href="https://github.com/Alibaba1555/CART-484-weather-AI-Model">Forecast model: data, training, evaluation (versions 2–4)</a></li>
 <li><a href="https://github.com/Jimmy-Le/weather-station">Jimmy Le’s device code</a></li>
 <li><a href="https://sherwinduran.github.io/dcart484-weatherStation/software.html">Team website: Software page</a> (phone control, in-browser AI forecast, Jérôme mode)</li>
-<li><a href="https://climate.weather.gc.ca/">Environment and Climate Change Canada historical data</a>, MONTREAL INTL A, station 51157</li>
+<li><a href="https://climate.weather.gc.ca/">Environment and Climate Change Canada historical data</a>, Montréal–Trudeau airport, stations 5415 (1953–2013) and 51157 (2013–2026)</li>
 </ul>
 <p>Images show the device, prototypes and interface only; no photos of our client are published. Prototype photos and renders come from the team’s presentations (Jimmy Le and Sherwin Kurt Duran); interface screenshots are mine.</p>
 </div></footer>
 
 <script>
 {
-const rows=[["Hours 1–12","1–12 h",2.23,1.72,1.52],["Hours 1–24","1–24 h",2.87,2.21,2.08],["Hours 25–48","25–48 h",4.61,3.43,3.43],["Hours 49–72","49–72 h",4.78,3.60,3.60]];
-const names=["Formula","AI v2","AI v3"],vars=["--b1","--b2","--b3"],max=5;
+const rows=[["Hours 1–12","1–12 h",2.23,1.72,1.52,1.35],["Hours 1–24","1–24 h",2.87,2.21,2.08,1.90],["Hours 25–48","25–48 h",4.61,3.43,3.43,3.29],["Hours 49–72","49–72 h",4.78,3.60,3.60,3.61]];
+const names=["Formula","AI v2","AI v3","AI v4"],vars=["--b1","--b2","--b4","--b3"],max=5;
 const f=n=>n.toFixed(2)+" °C";
-document.getElementById("bars").innerHTML=rows.map(r=>`<div class="grp" role="group" aria-label="${r[0]}"><h4>${r[0]}</h4>${[2,3,4].map((k,i)=>`<div class="bar"><span>${names[i]}</span><div class="t"><div class="f" style="width:${r[k]/max*85}%;background:var(${vars[i]})"></div><span class="v" style="left:${r[k]/max*85}%">${f(r[k])}</span></div></div>`).join("")}</div>`).join("");
-document.getElementById("tbl").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${f(r[2])}</td><td>${f(r[3])}</td><td>${f(r[4])}</td></tr>`).join("");
+document.getElementById("bars").innerHTML=rows.map(r=>`<div class="grp" role="group" aria-label="${r[0]}"><h4>${r[0]}</h4>${[2,3,4,5].map((k,i)=>`<div class="bar"><span>${names[i]}</span><div class="t"><div class="f" style="width:${r[k]/max*85}%;background:var(${vars[i]})"></div><span class="v" style="left:${r[k]/max*85}%">${f(r[k])}</span></div></div>`).join("")}</div>`).join("");
+document.getElementById("tbl").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${f(r[2])}</td><td>${f(r[3])}</td><td>${f(r[4])}</td><td>${f(r[5])}</td></tr>`).join("");
 }
 </script>
 </body>
